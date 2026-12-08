@@ -1,0 +1,29 @@
+{
+  "name": "palma",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/server",
+    "packages/web"
+  ],
+  "scripts": {
+    "typecheck": "tsc -b",
+    "test": "npm test --workspace=@palma/core && npm test --workspace=@palma/server",
+    "build": "npm run build --workspace=@palma/core && npm run build --workspace=@palma/server && npm run build --workspace=@palma/web",
+    "seed": "npm run seed --workspace=@palma/server",
+    "import:popsign": "tsx scripts/import-popsign.ts",
+    "dev:server": "npm run dev --workspace=@palma/server",
+    "dev:web": "npm run dev --workspace=@palma/web",
+    "verify:e2e": "tsx scripts/verify-e2e.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "playwright-core": "^1.52.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

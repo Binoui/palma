@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/*.sqlite
+data/*.sqlite-*
+decisions.tsv
+.DS_Store
+*.tsbuildinfo
+packages/web/public/models/*.task
